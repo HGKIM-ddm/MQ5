@@ -13,9 +13,15 @@
 #ifndef DIO_H
 #define DIO_H
 
+/*******************************************************************************
+**                      Include Section                                       **
+*******************************************************************************/
 #include "Config.h"
 #include "Dio_Tune.h"
 
+/*******************************************************************************
+**                      Function Definitions                                  **
+*******************************************************************************/
 typedef uint8 Dio_LevelType;    /* STD_HIGH / STD_LOW */
 
 void          Dio_WriteChannel(Dio_ChannelType ID, Dio_LevelType Level);

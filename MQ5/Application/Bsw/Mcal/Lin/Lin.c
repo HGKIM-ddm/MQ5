@@ -8,16 +8,20 @@
  *                 - CDD
  *                 - MCAL          <== HERE
  *                 - Common
- * Description : LIN 프레임 수신 저장 / 응답 처리 (Composer 콜백 사용)
+ * Description : LIN 프레임 수신 저장 / 응답 처리
  ***********************************************************************************************************************/
+/*******************************************************************************
+**                      Include Section                                       **
+*******************************************************************************/
 #include "Lin.h"
 #include "Tms.h"
 #include "device_LX61101.h"
 #include "interrupt_LX61101.h"
 
-/*
- * [Lin.c 내부 전용] IFCR : ID[5:0] | CCS[8] | DIR[9] | DFL[12:10] (DFL = 바이트 - 1). Composer 생성값 0x1425 = 0x25 / RX / 6B 와 동일 형식
- */
+/*******************************************************************************
+**                      Function Definitions                                  **
+*******************************************************************************/
+/* IFCR : ID[5:0] | CCS[8] | DIR[9] | DFL[12:10] (DFL = 바이트 - 1) */
 #define LIN_IFCR(ID, Ccs, Dir, Byte) \
     ((uint32)(ID) | ((uint32)(Ccs) << 8) | ((uint32)(Dir) << 9) | (((uint32)(Byte) - 1U) << 10))
 
@@ -32,7 +36,7 @@ static volatile boolean Lin_TxRespOn        = FALSE;        /* 응답 허용 여
 static volatile boolean Lin_TxSlaveRespOn   = FALSE;
 static volatile uint32  Lin_LastRxMs        = 0U;
 
-/* 4바이트 레지스터 값 <-> 바이트 배열 (LX61101.h : BDRL DATA0 = [7:0] ... DATA3 = [31:24]) */
+/* 4바이트 레지스터 값 <-> 바이트 배열 (DATA0 = [7:0] ~ DATA3 = [31:24]) */
 static void Lin_WordToByte(uint32 Word, uint8 *Data)
 {
     Data[0] = (uint8)(Word >> LIN_BDRL_DATA0_Pos);
@@ -49,10 +53,7 @@ static uint32 Lin_ByteToWord(const uint8 *Data)
            ((uint32)Data[3] << LIN_BDRL_DATA3_Pos);
 }
 
-/*
- * Composer 필터(ICE 기준 고정)를 Lin_Tune.h 차종 값으로 다시 씀. 진단 프레임(IFCR4/6)은 공통이라 그대로.
- * SetupLIN() 과 같은 순서 : INIT 모드 진입 대기 → 필터 쓰기 → INIT 해제
- */
+/* 차종별 필터(IFCR0/2) 설정 : INIT 진입 → 필터 쓰기 → INIT 해제 */
 void Lin_Init(void)
 {
     do {
@@ -66,7 +67,7 @@ void Lin_Init(void)
     LIN->LINCR1 &= ~LIN_LINCR1_INIT_Msk;
 }
 
-/* 새 수신 데이터가 있으면 Data 에 복사하고 TRUE. 복사 중 인터럽트 갱신 방지 */
+/* 새 수신 데이터 있으면 Data 에 복사 후 TRUE (복사 중 인터럽트 차단) */
 boolean Lin_GetRxData(Lin_IdType ID, uint8 *Data)
 {
     boolean IsNew = FALSE;
@@ -97,7 +98,7 @@ boolean Lin_GetRxData(Lin_IdType ID, uint8 *Data)
     return IsNew;
 }
 
-/* 응답 데이터 설정 후 응답 허용. 다음 헤더부터 이 데이터로 응답 */
+/* 응답 데이터 설정 + 응답 허용 (다음 헤더부터 적용) */
 void Lin_SetTxData(Lin_IdType ID, const uint8 *Data)
 {
     uint32 Primask = __get_PRIMASK();
@@ -123,7 +124,7 @@ void Lin_SetTxData(Lin_IdType ID, const uint8 *Data)
     __set_PRIMASK(Primask);
 }
 
-/* 응답 안 함 (ICE : ReqRespAAFID 가 자기 AAF_INDEX 가 아닐 때 등) */
+/* 응답 안 함 */
 void Lin_SetNoResponse(Lin_IdType ID)
 {
     if      (ID == LIN_RESP)       { Lin_TxRespOn      = FALSE; }
@@ -131,13 +132,13 @@ void Lin_SetNoResponse(Lin_IdType ID)
     else                           { /* 송신 프레임 아님 */ }
 }
 
-/* Bus Inactive(4초) 판정용. 등록된 ID 의 헤더 또는 데이터를 받을 때마다 갱신 */
+/* 등록 ID 헤더/데이터 마지막 수신 시각 (ms) */
 uint32 Lin_GetLastRxMs(void)
 {
     return Lin_LastRxMs;
 }
 
-/* Composer __weak 대체 : 수신 완료 인터럽트에서 호출 (id = 프레임 ID, dataL = Byte0~3, dataM = Byte4~7) */
+/* 수신 완료 인터럽트 콜백 (dataL = Byte0~3, dataM = Byte4~7) */
 void USER_LIN0RX_Function(uint8_t id, uint32_t dataL, uint32_t dataM)
 {
     uint8 *Buffer = NULL_PTR;
@@ -166,7 +167,7 @@ void USER_LIN0RX_Function(uint8_t id, uint32_t dataL, uint32_t dataM)
     Lin_LastRxMs = Tms_GetTickMs();
 }
 
-/* Composer __weak 대체 : 응답 헤더 수신 인터럽트에서 호출. 0 이상 = 응답, 음수 = 무응답 */
+/* 응답 헤더 수신 인터럽트 콜백 (0 이상 = 응답, 음수 = 무응답) */
 int USER_LIN0TX_Function(uint8_t id, volatile uint32_t *dataL, volatile uint32_t *dataM)
 {
     const uint8 *Buffer = NULL_PTR;

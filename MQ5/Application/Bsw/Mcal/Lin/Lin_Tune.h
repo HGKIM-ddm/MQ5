@@ -8,29 +8,32 @@
  *                 - CDD
  *                 - MCAL          <== HERE
  *                 - Common
- * Description : LIN ID 정의 (기능요구사양서 5.3.2 LIN ID Table 기준)
+ * Description : LIN ID 정의
  ***********************************************************************************************************************/
 #ifndef LIN_TUNE_H
 #define LIN_TUNE_H
 
+/*******************************************************************************
+**                      Include Section                                       **
+*******************************************************************************/
 #include "Config.h"
 #include "Config_Tune.h"
 
 typedef uint8 Lin_IdType;
 
 /* ====================================================================
- * 5.3.2.1 ICE 차종 (EMS)
+ * ICE 차종 (EMS)
  * ==================================================================== */
-#define LIN_EMS_AAF_CONTROL     ((Lin_IdType)0x25U)     /* EMS → AAF, 6B (5.3.3)              */
-#define LIN_AAF_STATUS          ((Lin_IdType)0x26U)     /* AAF → EMS, 7B (5.3.6), AAF#1~3 공통 */
+#define LIN_EMS_AAF_CONTROL     ((Lin_IdType)0x25U)     /* EMS → AAF, 6B                      */
+#define LIN_AAF_STATUS          ((Lin_IdType)0x26U)     /* AAF → EMS, 7B, AAF#1~3 공통        */
 
 /* ====================================================================
- * 5.3.2.2 EV 차종 (VCU(VPC))
+ * EV 차종 (VCU(VPC))
  * ==================================================================== */
-#define LIN_AAF_CTRL            ((Lin_IdType)0x27U)     /* VCU → AAF, 8B (5.3.4)              */
-#define LIN_AAF1_RESP           ((Lin_IdType)0x28U)     /* AAF1 → VCU, 7B (5.3.8)             */
-#define LIN_AAF2_RESP           ((Lin_IdType)0x29U)     /* AAF2 → VCU, 7B (5.3.8)             */
-#define LIN_AAF3_RESP           ((Lin_IdType)0x2AU)     /* AAF3 → VCU, 7B (5.3.8)             */
+#define LIN_AAF_CTRL            ((Lin_IdType)0x27U)     /* VCU → AAF, 8B                      */
+#define LIN_AAF1_RESP           ((Lin_IdType)0x28U)     /* AAF1 → VCU, 7B                     */
+#define LIN_AAF2_RESP           ((Lin_IdType)0x29U)     /* AAF2 → VCU, 7B                     */
+#define LIN_AAF3_RESP           ((Lin_IdType)0x2AU)     /* AAF3 → VCU, 7B                     */
 
 /* ====================================================================
  * 진단 (공통)
@@ -39,7 +42,7 @@ typedef uint8 Lin_IdType;
 #define LIN_SLAVE_RESP          ((Lin_IdType)0x3DU)     /* Slave Response                     */
 
 /* ====================================================================
- * 선택 결과 (Config_Tune.h 의 VEHICLE_TYPE / AAF_INDEX 에 따라 결정)
+ * VEHICLE_TYPE / AAF_INDEX 별 선택
  * ==================================================================== */
 #if (VEHICLE_TYPE == ICE)
 

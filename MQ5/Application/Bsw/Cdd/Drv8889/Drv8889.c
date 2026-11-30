@@ -8,22 +8,39 @@
  *                 - CDD           <== HERE
  *                 - MCAL
  *                 - Common
- * Description : DRV8889-Q1 제어 (핀 / SPI 레지스터)
+ * Description : DRV8889A-Q1 제어 (핀 / SPI 레지스터)
  ***********************************************************************************************************************/
+
+/*******************************************************************************
+**                      Include Section                                       **
+*******************************************************************************/
 #include "Drv8889.h"
 #include "Drv8889_Tune.h"
 #include "Dio.h"
 #include "Spi.h"
 #include "Tms.h"
 
-/* [Drv8889.c 내부 전용] SPI 프레임 : B14 = 읽기(1) / 쓰기(0), B13~B8 = 주소 필드(DRV_xxx), B7~B0 = 데이터 */
-#define DRV8889_FRAME_READ(Addr)        ((uint16)(0x4000U | ((uint16)(Addr) << 8)))
-#define DRV8889_FRAME_WRITE(Addr, Data) ((uint16)(((uint16)(Addr) << 8) | (uint16)(Data)))
+/*******************************************************************************
+**                      Function Definitions                                  **
+*******************************************************************************/
+/*
+ * SDI 프레임
+ *  B15 = 0, B14 = W0 (1 읽기 / 0 쓰기), B13~B9 = 주소 A4~A0, B8 = Don't care, B7~B0 = 데이터
+ */
+#define DRV8889_READ_BIT                (0x4000U)       /* B14 W0 = 1 : 읽기 */
+#define DRV8889_ADDR_POS                (9U)            /* 주소 A0 위치 (B9) */
+#define DRV8889_ADDR_MSK                (0x1FU)         /* 주소 5bit */
+#define DRV8889_FRAME_ADDR(Addr)        ((uint16)(((uint16)(Addr) & DRV8889_ADDR_MSK) << DRV8889_ADDR_POS))
+#define DRV8889_FRAME_READ(Addr)        ((uint16)(DRV8889_READ_BIT | DRV8889_FRAME_ADDR(Addr)))
+#define DRV8889_FRAME_WRITE(Addr, Data) ((uint16)(DRV8889_FRAME_ADDR(Addr) | (uint16)(Data)))
 
-/* [Drv8889.c 내부 전용] 칩 타이밍 (기존 feature/Drv8889 값) */
-#define DRV8889_SPI_GAP_US          (2U)                    /* 프레임 사이 대기                */
-#define DRV8889_SPI_GAP_CLEAR_US    (10U)                   /* Fault Clear 후 대기             */
-#define DRV8889_WAKEUP_MS           (1U)                    /* Wakeup 후 SPI 시작 전 대기      */
+/*
+ * 칩 타이밍
+ *  - t(HI_nSCS) 프레임 사이 nSCS High 최소 2us → 1us 틱 오차를 고려해 3us
+ *  - t(READY) 전원 인가 후 SPI 준비 최대 1ms, tWAKE(DRV8889A-Q1) nSLEEP High 후 SPI 준비 최대 200us → 1ms
+ */
+#define DRV8889_SPI_GAP_US          (3U)                    /* t(HI_nSCS) 2us + 틱 오차        */
+#define DRV8889_WAKEUP_US           (1000U)                 /* t(READY) 1ms                    */
 
 static uint16 Drv8889_Status = 0U;                          /* 마지막 SDO 응답 */
 
@@ -51,12 +68,10 @@ static uint16 Drv8889_Transfer(uint16 TxFrame, uint32 GapUs)
     return RxFrame;
 }
 
-/* CTRL1~6 설정 쓰기. Wakeup 후 DRV8889_WAKEUP_MS 대기 뒤 시작 */
+/* SPI 준비 대기 후 CTRL1~6 쓰기 (CTRL2 로 DIS_OUT 해제) */
 void Drv8889_Init(void)
 {
-    uint32 Start = Tms_GetTickMs();
-
-    while ((Tms_GetTickMs() - Start) < DRV8889_WAKEUP_MS) { }
+    Drv8889_WaitUs(DRV8889_WAKEUP_US);
 
     (void)Drv8889_WriteReg(DRV_CTRL1, DRV8889_CTRL1);
     (void)Drv8889_WriteReg(DRV_CTRL2, DRV8889_CTRL2);
@@ -114,11 +129,11 @@ void Drv8889_WriteCtrl6(uint8 StallTh)
     (void)Drv8889_WriteReg(DRV_CTRL6, StallTh);
 }
 
-/* CTRL4 에 CLR_FLT 를 더해 쓰고(자동 해제), CTRL7(TRQ_COUNT) 을 읽어 상태 갱신 */
+/* CTRL4 CLR_FLT 쓰기 후 CTRL7 읽어 상태 갱신 */
 void Drv8889_FaultClear(void)
 {
-    (void)Drv8889_Transfer(DRV8889_FRAME_WRITE(DRV_CTRL4, (uint8)(DRV8889_CTRL4 | CLR_FLT_CLEAR)), DRV8889_SPI_GAP_CLEAR_US);
-    (void)Drv8889_Transfer(DRV8889_FRAME_READ(DRV_CTRL7), DRV8889_SPI_GAP_CLEAR_US);
+    (void)Drv8889_Transfer(DRV8889_FRAME_WRITE(DRV_CTRL4, (uint8)(DRV8889_CTRL4 | CLR_FLT_CLEAR)), DRV8889_SPI_GAP_US);
+    (void)Drv8889_Transfer(DRV8889_FRAME_READ(DRV_CTRL7), DRV8889_SPI_GAP_US);
 }
 
 uint16 Drv8889_GetStatus(void)
