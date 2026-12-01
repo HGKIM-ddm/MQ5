@@ -26,9 +26,6 @@ void USER_TMS01_Handler(void);
 void USER_TMS00_Handler(void);
 
 void TMS0C_Handler(void);
-void USER_MFTR1A_Handler(void);
-
-void MFTR1A_Handler(void);
 void USER_MFTR1V_Handler(void);
 
 void MFTR1V_Handler(void);

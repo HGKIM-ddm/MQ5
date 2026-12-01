@@ -16,8 +16,8 @@ int main(void)
     SetupEssential();
     SetupPM();
     SetupGPIO();
-    SetupWDT();	/* Watchdog Timer: 835.6ms, Reset after 1.671s */
-    SetupTMS00();	// Timer Interval: 214.7s
+    SetupWDT();	/* Watchdog Timer: 417.8ms, Reset after 835.6ms */
+    SetupTMS00();	// Timer Interval: 107.4s
     SetupTMS01();	// Timer Interval: 1000.0us
     SetupCMC0();
     SetupCMC1();

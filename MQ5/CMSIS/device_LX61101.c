@@ -260,7 +260,7 @@ int DFlashRead(uint32 addr, uint32 *buf, uint16 len)
     return retValue;
 }
 
-/* Watchdog timer: 835.6ms, System reset: 1.671s */
+/* Watchdog timer: 417.8ms, System reset: 835.6ms */
 void SetupWDT(void)
 {
     WDT->CR = 0x32FFFFFFU;
@@ -315,7 +315,7 @@ void SetupTMS01(void)
 {
     TMS01->CONTROLA |= TMS_CONTROLA_TIMCLK_EN_Msk;
     TMS01->CONTROLA = 0x00000060U | TMS_CONTROLA_TIMCLK_EN_Msk;
-    TMS01->LOADA = 0xFFFF4E1FU;
+    TMS01->LOADA = 0xFFFF9C3FU;
 }
 
 void StartTMS01(void)
@@ -536,7 +536,7 @@ void SetupMFTR1(void)
     MFTR1->PACR = 0x004AU;
     MFTR1->PBCR = 0x0000U;
     MFTR1->CCSR = 0x0000U;
-    MFTR1->IER = 0x0011U;
+    MFTR1->IER = 0x0010U;
     MFTR1->TER = 0x0000U;
     MFTR1->BOSR = 0x0011U;
     MFTR1->PDBR = 0x2BBFU;
@@ -551,13 +551,11 @@ void SetupMFTR1(void)
 void StartMFTR1(void)
 {
     MFTRC->SCR |= 0x00000002U;
-    NVIC_EnableIRQ(MFTR1A_IRQn);
     NVIC_EnableIRQ(MFTR1V_IRQn);
 }
 
 void StopMFTR1(void)
 {
-    NVIC_DisableIRQ(MFTR1A_IRQn);
     NVIC_DisableIRQ(MFTR1V_IRQn);
     MFTRC->SCR &= ~0x00000002U;
 }
@@ -707,7 +705,6 @@ void DisableLIN(void)
 void SetupInterrupt(void)
 {
     NVIC_SetPriority(TMS0C_IRQn, 0);
-    NVIC_SetPriority(MFTR1A_IRQn, 0);
     NVIC_SetPriority(MFTR1V_IRQn, 0);
     NVIC_SetPriority(LIN0ERR_IRQn, 0);
     NVIC_SetPriority(LIN0RX_IRQn, 0);

@@ -16,7 +16,6 @@ __weak void USER_CMC0CO_Handler(void) {}
 __weak void USER_TMS0C_Handler(void) {}
 __weak void USER_TMS01_Handler(void) {}
 __weak void USER_TMS00_Handler(void) {}
-__weak void USER_MFTR1A_Handler(void) {}
 __weak void USER_MFTR1V_Handler(void) {}
 __weak void USER_LIN0ERR_Handler(void) {}
 __weak void USER_LIN0RX_Handler(void) {}
@@ -38,7 +37,6 @@ __attribute__((weak)) void USER_CMC0CO_Handler(void) {}
 __attribute__((weak)) void USER_TMS0C_Handler(void) {}
 __attribute__((weak)) void USER_TMS01_Handler(void) {}
 __attribute__((weak)) void USER_TMS00_Handler(void) {}
-__attribute__((weak)) void USER_MFTR1A_Handler(void) {}
 __attribute__((weak)) void USER_MFTR1V_Handler(void) {}
 __attribute__((weak)) void USER_LIN0ERR_Handler(void) {}
 __attribute__((weak)) void USER_LIN0RX_Handler(void) {}
@@ -117,11 +115,6 @@ void TMS0C_Handler(void)		// Priority(0), IRQ(14)
         USER_TMS00_Handler();	// TMS0CIDX0: GPA00
         TMS00->CLEARA = 1;
     }
-}
-
-void MFTR1A_Handler(void)		// Priority(0), IRQ(19)
-{
-    USER_MFTR1A_Handler();	//__USER_HANDLER
 }
 
 void MFTR1V_Handler(void)		// Priority(0), IRQ(21)

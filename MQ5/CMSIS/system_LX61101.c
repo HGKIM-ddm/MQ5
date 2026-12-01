@@ -52,7 +52,7 @@ void SetupPeripherals(void)
     uint32_t RcuSrr = 0, RcuSrr2 = 0, RcuSrrReg = 0;
     CCU->GRP0PCR = 0x0000U;	// Disabled, IWDT
     CCU->GRP1PCR = 0x20002U;	// 10MHz, ADCCTRL0, ADCCTRL1
-    CCU->GRP2PCR = 0x0001U;	// 20MHz, WDT, TMS00, TMS01
+    CCU->GRP2PCR = 0x0002U;	// 40MHz, WDT, TMS00, TMS01
     CCU->GRP3PCR = 0x0002U;	// 40MHz, SPI0, SPI1, UART
     CCU->GRP4PCR = 0x0000U;	// Disabled, HVIN, BD, HS0, HS1
     CCU->GRP5PCR = 0x0002U;	// 40MHz, IOC, DNF
