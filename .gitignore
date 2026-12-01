@@ -53,3 +53,14 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Keil uVision build output
+Objects/
+Listings/
+
+# Keil uVision / J-Link user files
+*.uvguix.*
+*.bak
+JLinkLog.txt
+JLinkSettings.ini
+EventRecorderStub.scvd
