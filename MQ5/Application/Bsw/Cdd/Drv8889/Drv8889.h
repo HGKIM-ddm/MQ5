@@ -8,7 +8,7 @@
  *                 - CDD           <== HERE
  *                 - MCAL
  *                 - Common
- * Description : DRV8889A-Q1 스텝모터 드라이버 레지스터 정의 및 인터페이스
+ * Description : DRV8889A-Q1 스텝모터 드라이버 레지스터 정의 및 인터페이스 (SPI / 핀 / STEP 펄스)
  ***********************************************************************************************************************/
 #ifndef DRV8889_H
 #define DRV8889_H
@@ -204,7 +204,7 @@ typedef enum {
 
 /* STL_REP → bit3 (stall nFAULT 보고) */
 typedef enum {
-    STL_REP_OFF     = (0x0U << 3),   /* nFAULT 미보고 → SW 판정 */
+    STL_REP_OFF     = (0x0U << 3),   /* nFAULT 미보고 (SPI STL 비트로 확인) */
     STL_REP_ON      = (0x1U << 3)    /* nFAULT 보고 (기본값) */
 } Drv_StlRep_t;
 
@@ -232,6 +232,10 @@ void    Drv8889_Sleep(void);                                /* 출력 OFF, nSLEE
 void    Drv8889_Enable(void);                               /* 출력 ON  (DRVOFF Low)  */
 void    Drv8889_Disable(void);                              /* 출력 OFF (DRVOFF High) */
 void    Drv8889_SetDirection(Drv8889_DirType Dir);          /* DIR 핀 설정 */
+void    Drv8889_StepStart(void);                            /* STEP 펄스 출력 시작 */
+void    Drv8889_StepStop(void);                             /* STEP 펄스 정지 (Low) */
+sint32  Drv8889_GetStepPosition(void);                      /* 스텝 위치 (CW +1, CCW -1) */
+void    Drv8889_SetStepPosition(sint32 Position);           /* 스텝 위치 설정 */
 uint16  Drv8889_ReadReg(uint8 Addr);                        /* 레지스터 읽기, SDO 16bit 반환 (상위 = 상태, 하위 = 데이터) */
 uint16  Drv8889_WriteReg(uint8 Addr, uint8 Data);           /* 레지스터 쓰기, SDO 16bit 반환 */
 void    Drv8889_WriteCtrl1(Drv_TrqDac_t Trq, Drv_SlewRate_t Slew);  /* 토크 / 슬루율 변경 */

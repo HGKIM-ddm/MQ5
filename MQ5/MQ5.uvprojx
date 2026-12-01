@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_DEPRECATED_DEFINITION</Define>
               <Undefine></Undefine>
-              <IncludePath>.\CMSIS;.\Application;.\Application\Bsw\Common;.\Application\Bsw\Mcal\Dio;.\Application\Bsw\Mcal\Tms;.\Application\Bsw\Mcal\Spi;.\Application\Bsw\Mcal\Adc;.\Application\Bsw\Mcal\Lin;.\Application\Bsw\Mcal\Wdg;.\Application\Bsw\Cdd\Drv8889</IncludePath>
+              <IncludePath>.\CMSIS;.\Application;.\Application\Bsw\Common;.\Application\Bsw\Mcal\Dio;.\Application\Bsw\Mcal\Tms;.\Application\Bsw\Mcal\Spi;.\Application\Bsw\Mcal\Adc;.\Application\Bsw\Mcal\Lin;.\Application\Bsw\Mcal\Wdg;.\Application\Bsw\Mcal\Pwm;.\Application\Bsw\Cdd\Drv8889</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -473,6 +473,16 @@
               <FileName>Wdg.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Application\Bsw\Mcal\Wdg\Wdg.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Mcal/Pwm</GroupName>
+          <Files>
+            <File>
+              <FileName>Pwm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Bsw\Mcal\Pwm\Pwm.c</FilePath>
             </File>
           </Files>
         </Group>

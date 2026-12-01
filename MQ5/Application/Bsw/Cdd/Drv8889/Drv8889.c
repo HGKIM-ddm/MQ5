@@ -19,6 +19,8 @@
 #include "Dio.h"
 #include "Spi.h"
 #include "Tms.h"
+#include "Pwm.h"
+#include "interrupt_LX61101.h"
 
 /*******************************************************************************
 **                      Function Definitions                                  **
@@ -43,6 +45,8 @@
 #define DRV8889_WAKEUP_US           (1000U)                 /* t(READY) 1ms                    */
 
 static uint16 Drv8889_Status = 0U;                          /* 마지막 SDO 응답 */
+static volatile Drv8889_DirType Drv8889_Dir = DRV8889_DIR_CCW; /* 현재 DIR 핀 상태 */
+static volatile sint32 Drv8889_StepPos = 0;                 /* 스텝 위치 (CW +1, CCW -1) */
 
 /* us 대기 (인터럽트 차단 없음) */
 static void Drv8889_WaitUs(uint32 Us)
@@ -90,8 +94,10 @@ void Drv8889_Wakeup(void)
 void Drv8889_Sleep(void)
 {
     Dio_WriteChannel(DIO_CH_DRVOFF,    STD_HIGH);
+    Pwm_StopStep();
     Dio_WriteChannel(DIO_CH_DRV_SLEEP, STD_LOW);
     Dio_WriteChannel(DIO_CH_DIR,       STD_LOW);
+    Drv8889_Dir = DRV8889_DIR_CCW;
 }
 
 void Drv8889_Enable(void)
@@ -107,6 +113,34 @@ void Drv8889_Disable(void)
 void Drv8889_SetDirection(Drv8889_DirType Dir)
 {
     Dio_WriteChannel(DIO_CH_DIR, (Dir == DRV8889_DIR_CW) ? STD_HIGH : STD_LOW);
+    Drv8889_Dir = Dir;
+}
+
+void Drv8889_StepStart(void)
+{
+    Pwm_StartStep();
+}
+
+void Drv8889_StepStop(void)
+{
+    Pwm_StopStep();
+}
+
+sint32 Drv8889_GetStepPosition(void)
+{
+    return Drv8889_StepPos;
+}
+
+void Drv8889_SetStepPosition(sint32 Position)
+{
+    Drv8889_StepPos = Position;
+}
+
+/* STEP 펄스 1개 출력마다 호출 (MFTR1 Overflow 콜백) : DRV8889 스텝 생성 함수 */
+void USER_MFTR1V_Handler(void)
+{
+    if (Drv8889_Dir == DRV8889_DIR_CW) { Drv8889_StepPos++; }
+    else                               { Drv8889_StepPos--; }
 }
 
 uint16 Drv8889_ReadReg(uint8 Addr)

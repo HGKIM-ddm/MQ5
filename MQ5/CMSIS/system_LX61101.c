@@ -64,6 +64,7 @@ void SetupPeripherals(void)
     CCU->PCE_TMS01_b.EN = 1;
     CCU->PCE_SPI1_b.EN = 1;
     CCU->PCE_IOC_b.EN = 1;
+    CCU->PCE_MFTR_b.EN = 1;
     CCU->PCE_LIN0_b.EN = 1;
     CCU->PCE_GPIO_b.EN = 1;
     CCU->PCE_ICU_b.EN = 1;
@@ -78,6 +79,7 @@ void SetupPeripherals(void)
     RcuSrr |= RCU_SRR_CMC0_RST_Msk;
     RcuSrr2 |= RCU_SRR2_CMC1_RST_Msk;
     RcuSrr2 |= RCU_SRR2_CMC2_RST_Msk;
+    RcuSrr |= RCU_SRR_MFTR_RST_Msk;
     RcuSrr |= RCU_SRR_GPIO_RST_Msk;
     RcuSrr |= RCU_SRR_DNF_RST_Msk;
 

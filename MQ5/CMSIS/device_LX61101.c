@@ -500,6 +500,35 @@ void SetupMFTRC(void)
     MFTRC->EISR = 0x0000U;
 }
 
+void SetupMFTR0(void)
+{
+    MFTR0->CSR = 0x0000U;
+    MFTR0->IOCR = 0x0808U;
+    MFTR0->PACR = 0x0000U;
+    MFTR0->PBCR = 0x0000U;
+    MFTR0->CCSR = 0x0000U;
+    MFTR0->IER = 0x0000U;
+    MFTR0->TER = 0x0000U;
+    MFTR0->BOSR = 0x0000U;
+    MFTR0->PDBR = 0xFFFFU;
+    MFTR0->BRA = 0xFFFFU;
+    MFTR0->BRB = 0xFFFFU;
+    MFTR0->PDR = 0xFFFFU;
+    MFTR0->GRA = 0xFFFFU;
+    MFTR0->GRB = 0xFFFFU;
+    MFTR0->CNT = 0x0000U;
+}
+
+void StartMFTR0(void)
+{
+    MFTRC->SCR |= 0x00000001U;
+}
+
+void StopMFTR0(void)
+{
+    MFTRC->SCR &= ~0x00000001U;
+}
+
 void SetupMFTR1(void)
 {
     MFTR1->CSR = 0x0080U;
