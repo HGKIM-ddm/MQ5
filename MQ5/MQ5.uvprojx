@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_DEPRECATED_DEFINITION</Define>
               <Undefine></Undefine>
-              <IncludePath>.\CMSIS;.\Application;.\Application\Bsw\Common;.\Application\Bsw\Mcal\Dio;.\Application\Bsw\Mcal\Tms;.\Application\Bsw\Mcal\Spi;.\Application\Bsw\Mcal\Adc;.\Application\Bsw\Mcal\Lin;.\Application\Bsw\Mcal\Wdg;.\Application\Bsw\Mcal\Pwm;.\Application\Bsw\Cdd\Drv8889</IncludePath>
+              <IncludePath>.\CMSIS;.\Application;.\Application\Common;.\Application\Hal\Dio;.\Application\Hal\Tms;.\Application\Hal\Spi;.\Application\Hal\Adc;.\Application\Hal\Lin;.\Application\Hal\Wdg;.\Application\Hal\Pwm;.\Application\Driver\Drv8889;.\Application\Service\Volt_Service;.\Application\Service\Motor_Service;.\Application\App\AAF;.\Application\App\Monitor\Volt_Check;.\Application\Service\Lin_Service;.\Application\Service\Spi_Service;.\Application\Service\Mem_Service;.\Application\App\Mode\Sleep;.\Application\App\Mode\Operating_Mode;.\Application\App\Mode\Re_Init;.\Application\App\Monitor\Fault_Check;.\Application\App\Monitor\Ign_Check;.\Application\App\Mode\FailSafety_Mode;.\Application\App\Mode\Limp_Home;.\Application\App\Mode\Protection_Mode;.\Application\App\Mode\AntiPinch;.\Application\App\Monitor\Stall_Check</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -417,82 +417,272 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>Mcal/Dio</GroupName>
+          <GroupName>Hal/Dio</GroupName>
           <Files>
             <File>
               <FileName>Dio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Mcal\Dio\Dio.c</FilePath>
+              <FilePath>.\Application\Hal\Dio\Dio.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Mcal/Tms</GroupName>
+          <GroupName>Hal/Tms</GroupName>
           <Files>
             <File>
               <FileName>Tms.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Mcal\Tms\Tms.c</FilePath>
+              <FilePath>.\Application\Hal\Tms\Tms.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Mcal/Spi</GroupName>
+          <GroupName>Hal/Spi</GroupName>
           <Files>
             <File>
               <FileName>Spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Mcal\Spi\Spi.c</FilePath>
+              <FilePath>.\Application\Hal\Spi\Spi.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Mcal/Adc</GroupName>
+          <GroupName>Hal/Adc</GroupName>
           <Files>
             <File>
               <FileName>Adc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Mcal\Adc\Adc.c</FilePath>
+              <FilePath>.\Application\Hal\Adc\Adc.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Mcal/Lin</GroupName>
+          <GroupName>Hal/Lin</GroupName>
           <Files>
             <File>
               <FileName>Lin.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Mcal\Lin\Lin.c</FilePath>
+              <FilePath>.\Application\Hal\Lin\Lin.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Mcal/Wdg</GroupName>
+          <GroupName>Hal/Wdg</GroupName>
           <Files>
             <File>
               <FileName>Wdg.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Mcal\Wdg\Wdg.c</FilePath>
+              <FilePath>.\Application\Hal\Wdg\Wdg.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Mcal/Pwm</GroupName>
+          <GroupName>Hal/Pwm</GroupName>
           <Files>
             <File>
               <FileName>Pwm.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Mcal\Pwm\Pwm.c</FilePath>
+              <FilePath>.\Application\Hal\Pwm\Pwm.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>Cdd/Drv8889</GroupName>
+          <GroupName>Driver/Drv8889</GroupName>
           <Files>
             <File>
               <FileName>Drv8889.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Application\Bsw\Cdd\Drv8889\Drv8889.c</FilePath>
+              <FilePath>.\Application\Driver\Drv8889\Drv8889.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Common</GroupName>
+          <Files>
+            <File>
+              <FileName>Config.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Common\Config.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Service/Timer_Service</GroupName>
+          <Files>
+            <File>
+              <FileName>Timer_Service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Service\Timer_Service\Timer_Service.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Service/Lin_Service</GroupName>
+          <Files>
+            <File>
+              <FileName>Lin_Service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Service\Lin_Service\Lin_Service.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Service/Spi_Service</GroupName>
+          <Files>
+            <File>
+              <FileName>Spi_Service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Service\Spi_Service\Spi_Service.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Service/Mem_Service</GroupName>
+          <Files>
+            <File>
+              <FileName>Mem_Service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Service\Mem_Service\Mem_Service.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Service/Volt_Service</GroupName>
+          <Files>
+            <File>
+              <FileName>Volt_Service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Service\Volt_Service\Volt_Service.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Service/Motor_Service</GroupName>
+          <Files>
+            <File>
+              <FileName>Motor_Service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\Service\Motor_Service\Motor_Service.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/AAF</GroupName>
+          <Files>
+            <File>
+              <FileName>AAF.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\AAF\AAF.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Monitor/Volt_Check</GroupName>
+          <Files>
+            <File>
+              <FileName>Volt_Check.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Monitor\Volt_Check\Volt_Check.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Monitor/Fault_Check</GroupName>
+          <Files>
+            <File>
+              <FileName>Fault_Check.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Monitor\Fault_Check\Fault_Check.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Monitor/Ign_Check</GroupName>
+          <Files>
+            <File>
+              <FileName>Ign_Check.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Monitor\Ign_Check\Ign_Check.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Monitor/Stall_Check</GroupName>
+          <Files>
+            <File>
+              <FileName>Stall_Check.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Monitor\Stall_Check\Stall_Check.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Mode/Operating_Mode</GroupName>
+          <Files>
+            <File>
+              <FileName>Operating_Mode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Mode\Operating_Mode\Operating_Mode.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Mode/Re_Init</GroupName>
+          <Files>
+            <File>
+              <FileName>Re_Init.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Mode\Re_Init\Re_Init.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Mode/Protection_Mode</GroupName>
+          <Files>
+            <File>
+              <FileName>Protection_Mode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Mode\Protection_Mode\Protection_Mode.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Mode/FailSafety_Mode</GroupName>
+          <Files>
+            <File>
+              <FileName>FailSafety_Mode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Mode\FailSafety_Mode\FailSafety_Mode.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Mode/Limp_Home</GroupName>
+          <Files>
+            <File>
+              <FileName>Limp_Home.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Mode\Limp_Home\Limp_Home.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Mode/AntiPinch</GroupName>
+          <Files>
+            <File>
+              <FileName>AntiPinch.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Mode\AntiPinch\AntiPinch.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Mode/Sleep</GroupName>
+          <Files>
+            <File>
+              <FileName>Sleep.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Mode\Sleep\Sleep.c</FilePath>
             </File>
           </Files>
         </Group>

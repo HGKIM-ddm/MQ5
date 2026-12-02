@@ -2,45 +2,47 @@
 
 LX61101 (Cortex-M3) 기반 MQ5 AAF 펌웨어의 소프트웨어 계층 구조와 작성 규칙.
 AUTOSAR 계층 구조를 **참고**하되, 이미 제공되는 기능(LXS Composer 생성 코드 등)은 그대로 사용한다.
+AUTOSAR 환경이 아니므로 계층 이름은 AUTOSAR 와 혼동되지 않게 일반 임베디드 (HAL 계열) 이름을 쓴다.
 
 ## 1. 계층 구조
 
 ```
 +---------------------------------------------------------------+
-| App      : 기능 로직 ("언제 무엇을 할지" 판단)                  |
+| App     : 기능 로직 ("언제 무엇을 할지" 판단)                   |
 +---------------------------------------------------------------+
-| RTE      : App <-> 하위 계층 연결, 주기 실행                    |
+| Service : 공통 서비스 / 보드 기준 추상화                         |
+|           (타이머, LIN 처리, 저장, 전압, 모터 방향 등)           |
 +---------------------------------------------------------------+
-| BSW                                                           |
-|   +---------------+-----------------------+-----------------+ |
-|   | Service       | EAL                   | CDD             | |
-|   | 공통 서비스    | ECU Abstraction       | Complex Device  | |
-|   | (저장, 진단,   | (보드 기준 추상화)     | Driver          | |
-|   |  슬립 등)     |                       | (외부 칩, 고속   | |
-|   |               |                       |  타이밍 제어)    | |
-|   +---------------+-----------------------+-----------------+ |
-|   | MCAL : MCU 레지스터 직접 접근 (LXS Composer 생성 코드 위) | |
-|   +---------------------------------------------------------+ |
-|   | Common : 모든 계층 공통 정의                             | |
-|   +---------------------------------------------------------+ |
+| Driver  : 외부 칩 드라이버 (DRV8889, 고속 타이밍 제어)           |
++---------------------------------------------------------------+
+| Hal     : MCU 주변장치 (LXS Composer 생성 코드 위)              |
++---------------------------------------------------------------+
+| Common  : 모든 계층 공통 정의                                   |
 +---------------------------------------------------------------+
 | CMSIS (LXS Composer 생성 코드) — 직접 수정 금지                 |
 +---------------------------------------------------------------+
 ```
 
+| MQ5 | 참고한 AUTOSAR 계층 |
+|---|---|
+| App | Application |
+| Service | Service Layer + ECU Abstraction Layer |
+| Driver | Complex Driver |
+| Hal | MCAL |
+| Common | Library |
+
 ## 2. 호출 규칙
 
 | 계층 | 호출 가능 대상 |
 |---|---|
-| App | RTE |
-| RTE | Service, EAL, CDD |
-| Service | EAL, MCAL |
-| EAL | MCAL |
-| CDD | MCAL (RTE / Service 에서 직접 호출 가능) |
-| MCAL | CMSIS (LXS Composer 생성 코드) |
+| App | Service, Driver |
+| Service | Driver, Hal |
+| Driver | Hal |
+| Hal | CMSIS (LXS Composer 생성 코드) |
 
 - 위에서 아래로만 호출한다. 아래에서 위로는 콜백(알림 함수)으로만 알린다.
-- `LX61101.h` 는 **MCAL 에서만** include 한다.
+- `LX61101.h` 는 **Hal 에서만** include 한다.
+- 예외 : 데이터 플래시는 Boot ROM 함수 (`DFlashErasePage / DFlashWrite / DFlashRead`, `device_LX61101.h`) 를 `Mem_Service` 에서 직접 사용한다.
 
 ## 3. 폴더 구조
 
@@ -52,40 +54,76 @@ MQ5\
  └─ Application\
      ├─ main.c
      ├─ App\
-     ├─ Rte\
-     └─ Bsw\
-         ├─ Service\
-         ├─ Eal\
-         ├─ Cdd\
-         │   └─ Drv8889\
-         ├─ Mcal\
-         │   ├─ Adc\
-         │   ├─ Dio\
-         │   ├─ Lin\
-         │   ├─ Spi\
-         │   ├─ Tms\
-         │   └─ Wdg\
-         └─ Common\
+     │   ├─ AAF\              최상위 분기
+     │   ├─ Monitor\          감시 (모드와 무관하게 매 루프)
+     │   │   ├─ Volt_Check\
+     │   │   ├─ Fault_Check\
+     │   │   ├─ Ign_Check\
+     │   │   └─ Stall_Check\
+     │   └─ Mode\             모드 실행
+     │       ├─ Operating_Mode\
+     │       ├─ Re_Init\
+     │       ├─ Protection_Mode\
+     │       ├─ FailSafety_Mode\
+     │       ├─ Limp_Home\
+     │       ├─ AntiPinch\
+     │       └─ Sleep\
+     ├─ Service\
+     │   ├─ Timer_Service\
+     │   ├─ Lin_Service\
+     │   ├─ Spi_Service\
+     │   ├─ Mem_Service\
+     │   ├─ Volt_Service\
+     │   └─ Motor_Service\
+     ├─ Driver\
+     │   └─ Drv8889\
+     ├─ Hal\
+     │   ├─ Adc\
+     │   ├─ Dio\
+     │   ├─ Lin\
+     │   ├─ Pwm\
+     │   ├─ Spi\
+     │   ├─ Tms\
+     │   └─ Wdg\
+     └─ Common\
 ```
 
 - 모듈마다 폴더 하나 (`모듈.c`, `모듈.h`, `모듈_Tune.h`).
-- 새 모듈을 추가하면 Keil Include Path 와 프로젝트 그룹(`Mcal/모듈`)에도 추가한다.
+- 새 모듈을 추가하면 Keil Include Path 와 프로젝트 그룹(`Hal/모듈`)에도 추가한다.
 
 ## 4. 모듈 목록
 
 | 계층 | 모듈 | 파일 | 내용 | 상태 |
 |---|---|---|---|---|
-| Common | Config | `Bsw\Common\Config.h` | 공통 타입 (`common.h` 포함), 코드명 / 차종 / AAF 번호 값 | 작성 |
-| Common | Config | `Bsw\Common\Config_Tune.h` | 코드명 선택 (빌드 시 변경) | 작성 |
-| MCAL | Dio | `Bsw\Mcal\Dio\` | 디지털 입출력 핀 읽기/쓰기 (Composer `PB_GPxxx` 사용) | 작성 |
-| MCAL | Tms | `Bsw\Mcal\Tms\` | 1ms 틱 (TMS01), 1us 틱 (TMS00) | 작성 |
-| MCAL | Spi | `Bsw\Mcal\Spi\` | SPI1 16bit 송수신 (Composer 함수 사용) | 작성 |
-| MCAL | Adc | `Bsw\Mcal\Adc\` | 채널별 변환값 (Composer 함수 사용) | 작성 |
-| MCAL | Lin | `Bsw\Mcal\Lin\` | 차종별 필터, 프레임 수신 / 응답 | 작성 |
-| MCAL | Wdg | `Bsw\Mcal\Wdg\` | 워치독 리프레시, 리셋 원인 | 작성 |
-| MCAL | Mftr | - | STEP 펄스 시작 / 정지, 펄스 콜백 | 예정 |
-| MCAL | DFlash | - | EEPROM (Data Flash) 읽기 / 쓰기 | 예정 (LX 자료 대기) |
-| CDD | Drv8889 | `Bsw\Cdd\Drv8889\` | DRV8889-Q1 핀 / SPI 레지스터 제어 | 작성 |
+| Common | Define | `Common\Define.h` | 공통 타입 (`common.h` 포함), 코드명 / 차종 / AAF 번호 값, EV 고정 상수 | 작성 |
+| Common | Define | `Common\Define_Tune.h` | 코드명 선택 (빌드 시 변경), EV 튜닝 값 | 작성 |
+| Common | Config | `Common\Config.c/.h` | EV 전역 변수 / G_Timer | 작성 |
+| Hal | Dio | `Hal\Dio\` | 디지털 입출력 핀 읽기/쓰기 (Composer `PB_GPxxx` 사용) | 작성 |
+| Hal | Tms | `Hal\Tms\` | 1ms 틱 (TMS01), 1us 틱 (TMS00) | 작성 |
+| Service | Timer_Service | `Service\Timer_Service\` | 타이머 서비스 | 파일만 |
+| Hal | Spi | `Hal\Spi\` | SPI1 16bit 송수신 (Composer 함수 사용) | 작성 |
+| Hal | Adc | `Hal\Adc\` | 채널별 변환값 (Composer 함수 사용) | 작성 |
+| Hal | Lin | `Hal\Lin\` | 차종별 필터, 프레임 수신 / 응답 | 작성 |
+| Hal | Wdg | `Hal\Wdg\` | 워치독 리프레시, 리셋 원인 | 작성 |
+| Hal | Pwm | `Hal\Pwm\` | STEP 펄스 시작 / 정지 (MFTR1) | 작성 |
+| Driver | Drv8889 | `Driver\Drv8889\` | DRV8889-Q1 핀 / SPI 레지스터 제어 | 작성 |
+| Service | Lin_Service | `Service\Lin_Service\` | LIN 수신 / 응답 처리, 버스 감시 | 파일만 |
+| Service | Spi_Service | `Service\Spi_Service\` | DRV8889 SPI 상태 확인 / 전압별 설정 변경 | 파일만 |
+| Service | Mem_Service | `Service\Mem_Service\` | 위치 / 상태 데이터 저장 관리 (Boot ROM DFlash 함수 사용) | 파일만 |
+| Service | Volt_Service | `Service\Volt_Service\` | 배터리 전압 ADC | 파일만 |
+| Service | Motor_Service | `Service\Motor_Service\` | 열림 / 닫힘 → 모터 방향 | 파일만 |
+| App | AAF | `App\AAF\` | 최상위 분기 (초기화 / 주기 실행), Error_Check (감시 묶음) | 파일만 |
+| App | Volt_Check | `App\Monitor\Volt_Check\` | 배터리 전압 상태 판정 | 파일만 |
+| App | Sleep | `App\Mode\Sleep\` | 슬립 진입 / 웨이크업 | 파일만 |
+| App | Operating_Mode | `App\Mode\Operating_Mode\` | 명령 위치 동작 (대기 / 구동 / 도착 확인) | 파일만 |
+| App | Re_Init | `App\Mode\Re_Init\` | 재초기화 / 스텝 위치 확인 | 파일만 |
+| App | Fault_Check | `App\Monitor\Fault_Check\` | 드라이버 / 회로 고장 감시 (쇼트 / 오픈 / 과전류 / DRV 상태) | 파일만 |
+| App | Ign_Check | `App\Monitor\Ign_Check\` | IGN / LDCRdy 상태 감시 | 파일만 |
+| App | FailSafety_Mode | `App\Mode\FailSafety_Mode\` | 초기화 실패 시 재시도 | 파일만 |
+| App | Limp_Home | `App\Mode\Limp_Home\` | Limp Home 동작 | 파일만 |
+| App | Protection_Mode | `App\Mode\Protection_Mode\` | 보호 모드 진입 / 해제 | 파일만 |
+| App | AntiPinch | `App\Mode\AntiPinch\` | 끼임 방지 동작 | 파일만 |
+| App | Stall_Check | `App\Monitor\Stall_Check\` | 스톨 판정 / 스톨 임계값 변경 | 파일만 |
 
 ### Dio 채널
 
@@ -105,13 +143,10 @@ MQ5\
 /***********************************************************************************************************************
  * File        : Dio.c
  * Layer       : App
- *               RTE
- *               BSW
- *                 - Service
- *                 - EAL
- *                 - CDD
- *                 - MCAL          <== HERE
- *                 - Common
+ *               Service
+ *               Driver
+ *               Hal             <== HERE
+ *               Common
  * Description : 디지털 입출력 핀 읽기/쓰기
  ***********************************************************************************************************************/
 ```
@@ -120,15 +155,15 @@ MQ5\
 
 ### 이름
 
-- AUTOSAR 명명 규칙을 참고한다 (함수 `Module_FunctionName`, 매크로 `MODULE_NAME`).
+- 함수 `Module_FunctionName`, 매크로 `MODULE_NAME` 형식을 쓴다.
 - 데이터시트·회로도에서 실제로 쓰는 약어는 그대로 사용한다 (예: `DIO_CH_NSCS`).
 
 ### 설정 파일
 
 | 구분 | 이름 | 예 |
 |---|---|---|
-| 거의 고정 | 접미어 없음 | `Config.h` |
-| 바꿀 것 (차종 선택, 핀, ID, 튜닝 값) | `_Tune` | `Config_Tune.h`, `Dio_Tune.h`, `Drv8889_Tune.h` |
+| 거의 고정 | 접미어 없음 | `Define.h` |
+| 바꿀 것 (차종 선택, 핀, ID, 튜닝 값) | `_Tune` | `Define_Tune.h`, `Dio_Tune.h`, `Drv8889_Tune.h` |
 
 - 한 파일 안에서만 쓰는 define 은 `.c` 에 두고 `[파일명 내부 전용]` 주석을 단다.
 
@@ -139,7 +174,7 @@ MQ5\
 | IDE | Keil µVision (MDK 5.43a) |
 | 컴파일러 | Arm Compiler 6 |
 | Define | `USE_DEPRECATED_DEFINITION` (`common.h` 의 `STD_HIGH`, `TRUE`, `NULL_PTR` 등 활성화) |
-| Include Path | `.\CMSIS;.\Application;.\Application\Bsw\Common;` + 모듈 폴더 (`.\Application\Bsw\Mcal\Dio` … `.\Application\Bsw\Cdd\Drv8889`) |
+| Include Path | `.\CMSIS;.\Application;.\Application\Common;` + 모듈 폴더 (`.\Application\Hal\Dio` … `.\Application\Driver\Drv8889`) |
 
 - `common.h` 에 `ERROR`, `SUCCESS`, `ENABLE`, `DISABLE` enum 이 정의되어 있으므로 이 이름은 다른 용도로 사용하지 않는다.
 - LXS Composer 에서 Generate 할 때 **Create Build Template 은 끈다** (켜면 `MQ5.uvprojx` 설정이 초기화됨).
