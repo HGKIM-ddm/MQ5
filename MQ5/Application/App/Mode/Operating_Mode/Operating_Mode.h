@@ -18,5 +18,10 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void Operating_Mode(void);
+void Torque_TestMode(void);
+void Operate_SelectTxPostion(void);
+unsigned int Operate_GetTargetPosition(unsigned int action);
+void Init_move(void);
 
 #endif /* OPERATING_MODE_H */

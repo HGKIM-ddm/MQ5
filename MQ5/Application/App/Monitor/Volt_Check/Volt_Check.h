@@ -13,10 +13,14 @@
 /*******************************************************************************
 **                      Include Section                                       **
 *******************************************************************************/
+#include <stdint.h>
 #include "Define.h"
 
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void Error_StartVoltageProtection(void);
+void Error_ClearVoltageProtection(void);
+uint8_t Error_CheckVoltage(void);
 
 #endif /* VOLT_CHECK_H */

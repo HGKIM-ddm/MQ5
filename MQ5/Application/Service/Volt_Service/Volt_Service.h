@@ -18,6 +18,7 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
-void ADC_GetStatus(void);                           /* 10ms 마다 VBAT 읽기 → bat_adc, adc_avr (10회 평균) */
+void ADC_GetStatus(void);
+void ADC_UpdateVoltStat(void);
 
 #endif /* VOLT_SERVICE_H */

@@ -15,7 +15,7 @@
 *******************************************************************************/
 #include "Drv8889.h"
 
-#define STALL_TH        ((uint8)15U)
+#define STALL_TH        ((uint8)30U)
 
 #define DRV8889_CTRL1   ((uint8)(TRQ_DAC_43_75 | SLEW_RATE_10V))
 #define DRV8889_CTRL2   ((uint8)(DIS_OUT_ENABLE | TOFF_16US | DECAY_SMART_RIPPLE))

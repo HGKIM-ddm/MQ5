@@ -100,30 +100,30 @@ MQ5\
 | Common | Config | `Common\Config.c/.h` | EV 전역 변수 / G_Timer | 작성 |
 | Hal | Dio | `Hal\Dio\` | 디지털 입출력 핀 읽기/쓰기 (Composer `PB_GPxxx` 사용) | 작성 |
 | Hal | Tms | `Hal\Tms\` | 1ms 틱 (TMS01), 1us 틱 (TMS00) | 작성 |
-| Service | Timer_Service | `Service\Timer_Service\` | 타이머 서비스 | 파일만 |
+| Service | Timer_Service | `Service\Timer_Service\` | G_Timer 1ms 카운트 (Tms 1ms 알림) | 작성 |
 | Hal | Spi | `Hal\Spi\` | SPI1 16bit 송수신 (Composer 함수 사용) | 작성 |
 | Hal | Adc | `Hal\Adc\` | 채널별 변환값 (Composer 함수 사용) | 작성 |
 | Hal | Lin | `Hal\Lin\` | 차종별 필터, 프레임 수신 / 응답 | 작성 |
 | Hal | Wdg | `Hal\Wdg\` | 워치독 리프레시, 리셋 원인 | 작성 |
 | Hal | Pwm | `Hal\Pwm\` | STEP 펄스 시작 / 정지 (MFTR1) | 작성 |
 | Driver | Drv8889 | `Driver\Drv8889\` | DRV8889-Q1 핀 / SPI 레지스터 제어 | 작성 |
-| Service | Lin_Service | `Service\Lin_Service\` | LIN 수신 / 응답 처리, 버스 감시 | 파일만 |
-| Service | Spi_Service | `Service\Spi_Service\` | DRV8889 SPI 상태 확인 / 전압별 설정 변경 | 파일만 |
-| Service | Mem_Service | `Service\Mem_Service\` | 위치 / 상태 데이터 저장 관리 (Boot ROM DFlash 함수 사용) | 파일만 |
-| Service | Volt_Service | `Service\Volt_Service\` | 배터리 전압 ADC | 파일만 |
-| Service | Motor_Service | `Service\Motor_Service\` | 열림 / 닫힘 → 모터 방향 | 파일만 |
-| App | AAF | `App\AAF\` | 최상위 분기 (초기화 / 주기 실행), Error_Check (감시 묶음) | 파일만 |
-| App | Volt_Check | `App\Monitor\Volt_Check\` | 배터리 전압 상태 판정 | 파일만 |
-| App | Sleep | `App\Mode\Sleep\` | 슬립 진입 / 웨이크업 | 파일만 |
-| App | Operating_Mode | `App\Mode\Operating_Mode\` | 명령 위치 동작 (대기 / 구동 / 도착 확인) | 파일만 |
-| App | Re_Init | `App\Mode\Re_Init\` | 재초기화 / 스텝 위치 확인 | 파일만 |
-| App | Fault_Check | `App\Monitor\Fault_Check\` | 드라이버 / 회로 고장 감시 (쇼트 / 오픈 / 과전류 / DRV 상태) | 파일만 |
-| App | Ign_Check | `App\Monitor\Ign_Check\` | IGN / LDCRdy 상태 감시 | 파일만 |
-| App | FailSafety_Mode | `App\Mode\FailSafety_Mode\` | 초기화 실패 시 재시도 | 파일만 |
-| App | Limp_Home | `App\Mode\Limp_Home\` | Limp Home 동작 | 파일만 |
-| App | Protection_Mode | `App\Mode\Protection_Mode\` | 보호 모드 진입 / 해제 | 파일만 |
-| App | AntiPinch | `App\Mode\AntiPinch\` | 끼임 방지 동작 | 파일만 |
-| App | Stall_Check | `App\Monitor\Stall_Check\` | 스톨 판정 / 스톨 임계값 변경 | 파일만 |
+| Service | Lin_Service | `Service\Lin_Service\` | Lin_RxCheck / Lin_TxCheck (EV Lin_Check) | 작성 (버스 감시 / SW 버전 진단 제외) |
+| Service | Spi_Service | `Service\Spi_Service\` | Spi_Check (EV Spi_Check) | 작성 |
+| Service | Mem_Service | `Service\Mem_Service\` | 위치 / 상태 데이터 저장 관리 (Boot ROM DFlash 함수 사용) | 파일만 (LX 자료 대기) |
+| Service | Volt_Service | `Service\Volt_Service\` | ADC_GetStatus, ADC_UpdateVoltStat | 작성 |
+| Service | Motor_Service | `Service\Motor_Service\` | App_MotorAction, Motor_Open / Close, 스텝 위치, Motor_On / Off / FaultClear | 작성 |
+| App | AAF | `App\AAF\` | AAF_Init, AAF_App, Mode / Communication / Safety_Check, Error_Check | 작성 |
+| App | Volt_Check | `App\Monitor\Volt_Check\` | 저전압 / 과전압 판정, 전압 보호 시작 / 해제 | 작성 |
+| App | Sleep | `App\Mode\Sleep\` | 슬립 진입 / 웨이크업 | 파일만 (LX 슬립 절차 확인 후) |
+| App | Operating_Mode | `App\Mode\Operating_Mode\` | 명령 동작 + 초기화 동작 (EV Operating_Mode + Init_Move) | 작성 |
+| App | Re_Init | `App\Mode\Re_Init\` | 재초기화, 부팅 시 위치 확인 | 작성 (FDL 제외) |
+| App | Fault_Check | `App\Monitor\Fault_Check\` | 모터 Fault / 쇼트 / 오픈 판정 | 작성 |
+| App | Ign_Check | `App\Monitor\Ign_Check\` | LDCRdy 500ms 후 Error_Check 시작 | 작성 |
+| App | FailSafety_Mode | `App\Mode\FailSafety_Mode\` | 초기화 실패 재시도 | 작성 |
+| App | Limp_Home | `App\Mode\Limp_Home\` | Limp Home | 작성 (FDL 제외) |
+| App | Protection_Mode | `App\Mode\Protection_Mode\` | 보호 모드 | 작성 (FDL 제외) |
+| App | AntiPinch | `App\Mode\AntiPinch\` | 끼임 방지 | 작성 |
+| App | Stall_Check | `App\Monitor\Stall_Check\` | Stall_Check, StallCheck_ChangeStallTh | 작성 |
 
 ### Dio 채널
 

@@ -18,5 +18,7 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void Protection_Mode(void);
+void ProtectionMode_Check(void);
 
 #endif /* PROTECTION_MODE_H */

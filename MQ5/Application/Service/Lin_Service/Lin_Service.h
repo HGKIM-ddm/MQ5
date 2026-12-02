@@ -18,5 +18,10 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void Lin_RxCheck(void);
+void Lin_TxCheck(void);
+void Lin_CheckAAF1RxData(void);
+void Lin_CheckAAF2RxData(void);
+void Lin_CheckAAF3RxData(void);
 
 #endif /* LIN_SERVICE_H */

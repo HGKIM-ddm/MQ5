@@ -18,5 +18,8 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void Error_CheckMotorFault(void);
+void Error_CheckShort(void);
+void Error_CheckOpen(void);
 
 #endif /* FAULT_CHECK_H */
