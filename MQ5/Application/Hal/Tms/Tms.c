@@ -25,6 +25,7 @@ static uint32 Tms_Remain25ns = 0U;              /* 1us 가 안 된 나머지 */
 void USER_TMS01_Handler(void)
 {
     Tms_1ms++;
+    Tms_1msNotification();
 }
 
 uint32 Tms_GetTickMs(void)

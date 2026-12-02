@@ -116,18 +116,18 @@
 #define ADC_Detect_Time 3000U
 
 /* ====================================================================
- * ADC Voltage Thresholds (EV HW 1.2)
+ * ADC Voltage Thresholds (MQ5_AAF_V0.0 기준)
  * ==================================================================== */
-#define ADC_UNDER_VOLTAGE_7V 618U
-#define ADC_UNDER_VOLTAGE_8_5V 764U
-#define ADC_UNDER_VOLTAGE_9V 814U
-#define ADC_VOLTAGE_10V 914U
-#define ADC_VOLTAGE_10_5V 964U
-#define ADC_VOLTAGE_14V 1313U
-#define ADC_VOLTAGE_15V 1412U
-#define ADC_OVER_VOLTAGE_16V 1512U
-#define ADC_OVER_VOLTAGE_16_5V 1561U
-#define ADC_OVER_VOLTAGE_18V 1710U
+#define ADC_UNDER_VOLTAGE_7V 244U
+#define ADC_UNDER_VOLTAGE_8_5V 303U
+#define ADC_UNDER_VOLTAGE_9V 323U
+#define ADC_VOLTAGE_10V 363U
+#define ADC_VOLTAGE_10_5V 383U
+#define ADC_VOLTAGE_14V 521U
+#define ADC_VOLTAGE_15V 561U
+#define ADC_OVER_VOLTAGE_16V 601U
+#define ADC_OVER_VOLTAGE_16_5V 621U
+#define ADC_OVER_VOLTAGE_18V 680U
 
 /* ====================================================================
  * Stall

@@ -20,5 +20,6 @@
 *******************************************************************************/
 uint32 Tms_GetTickMs(void);                        /* 1 = 1ms (TMS01) */
 uint32 Tms_GetTickUs(void);                        /* 1 = 1us (TMS00) */
+void   Tms_1msNotification(void);                  /* 1ms 알림 (Service 에서 정의) */
 
 #endif /* TMS_H */

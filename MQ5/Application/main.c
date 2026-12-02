@@ -7,6 +7,7 @@
 #include "interrupt_LX61101.h"
 #include "Lin.h"
 #include "Wdg.h"
+#include "AAF.h"
 
 /*******************************************************************************
 **                      Function Definitions                                  **
@@ -32,21 +33,16 @@ int main(void)
 
     /* User Code */
     EnableWDT();
-    //RefreshWDT();
     StartTMS00();
     StartTMS01();
-    //EnableCMC0();
-    //EnableCMC1();
-    //EnableCMC2();
     EnableSPI1();
-    //StartMFTR0();
-    //StartMFTR1();
-    //StartADC0();
     Lin_Init();         /* 차종별 LIN 필터 설정 (EnableLIN 전) */
     EnableLIN();
+    Wdg_Refresh();
+    AAF_Init();
 
     while(1)
     {
-        Wdg_Refresh();
+        AAF_App();
     }
 }

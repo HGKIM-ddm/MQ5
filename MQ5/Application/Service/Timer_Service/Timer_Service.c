@@ -17,3 +17,9 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+/* Tms 1ms 알림 : Flag 가 1 인 G_Timer 만 1ms 증가 */
+void Tms_1msNotification(void)
+{
+    TIMER_1MS(AdcCheck);
+    TIMER_1MS(VoltCheckDelay);
+}
