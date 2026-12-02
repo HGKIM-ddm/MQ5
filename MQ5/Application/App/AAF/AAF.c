@@ -23,6 +23,7 @@
 #include "Operating_Mode.h"
 #include "Protection_Mode.h"
 #include "Re_Init.h"
+#include "Sleep.h"
 #include "Spi_Service.h"
 #include "Volt_Check.h"
 #include "Volt_Service.h"
@@ -50,7 +51,7 @@ static void Mode_Check(void)
     }
     else if (lin_bus_inactive_flag == ON)
     {
-        // Lin_Sleep();
+        Sleep_Mode();
     }
     else
     {
@@ -69,7 +70,6 @@ static void Communication_Check(void)
     Lin_RxCheck();
     Lin_TxCheck();
     Spi_Check();
-    // Lin_NrstCheck();
 }   
 
 /***********************************************************************************************************************
@@ -92,7 +92,7 @@ static void Safety_Check(void)
     }
 
     // 3. LIN Bus Check 
-    // Lin_BusCheck();
+    Lin_BusCheck();
 
     // 4. Protection Mode
     ProtectionMode_Check();
@@ -141,13 +141,10 @@ void App_SwLogic(void)
     // [Sequence 2] Communication Check
     Communication_Check();
 
-    // [Sequence 3] External Factors Check
-    //CHK_external_factors();
-
-    // [Sequence 4] Safety & Protection Logic (Fail-safe, Antipinch, LIN Bus, Protection)
+    // [Sequence 3] Safety & Protection Logic (Fail-safe, Antipinch, LIN Bus, Protection)
     Safety_Check();
 
-    // [Sequence 5] Step Initialization Check
+    // [Sequence 4] Step Initialization Check
     Step_InitAndCheck();
 }
 

@@ -483,3 +483,21 @@ void Lin_TxCheck(void)
 
     lin_rx_pass_flag = WAITING;
 }
+
+/* 임시 : LIN 헤더 / 데이터 수신이 LIN_BUS_CHK_TIME_4_SEC 동안 없으면 lin_bus_inactive_flag ON */
+void Lin_BusCheck(void)
+{
+    static uint32 last_rx_ms = 0U;
+    uint32 now_rx_ms = Lin_GetLastRxMs();
+
+    if (now_rx_ms != last_rx_ms)
+    {
+        last_rx_ms = now_rx_ms;
+        G_Timer1ms.LinBusInactive = 0U;
+    }
+
+    if ((G_Timer1ms.LinBusInactive >= LIN_BUS_CHK_TIME_4_SEC) && (lin_bus_inactive_flag == OFF))
+    {
+        lin_bus_inactive_flag = ON;
+    }
+}
