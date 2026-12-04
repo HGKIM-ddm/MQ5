@@ -18,5 +18,10 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void Mem_Init(void);
+void Mem_Write(void);
+void Mem_Read(void);
+void Mem_PositionWrite(void);
+void Mem_PositionRead(void);
 
 #endif /* MEM_SERVICE_H */

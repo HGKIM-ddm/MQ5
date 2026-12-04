@@ -13,6 +13,7 @@
 *******************************************************************************/
 #include "Protection_Mode.h"
 #include "Config.h"
+#include "Mem_Service.h"
 #include "Motor_Service.h"
 #include "Re_Init.h"
 
@@ -122,7 +123,7 @@ static void Protection_UpdateFinal(void)
     AAF_Tx_Position = UNKOWN_POSITION;
     AAFx_InitStatus = DURING_INITIALIZATION;
     AAFx_Position_Status = Unknown_Status;
-    // FDL_Write();
+    Mem_Write();
     if ((protection_function == OFF) && (voltage_protection_function == OFF)) 
     {
         protection_Mode_step = 5U;

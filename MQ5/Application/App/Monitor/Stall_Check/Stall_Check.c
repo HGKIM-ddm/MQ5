@@ -24,7 +24,7 @@ void StallCheck_ChangeStallTh(void)
     uint8_t stall_th;
 
     if ((aaf_step == AAF_INITIALIZATION) ||
-        (lin_sleep_step >= 3U) ||
+        (sleep_step >= 3U) ||
         (fail_safety_flag == ON) ||
         (LIMP_HOME_step > 0U) ||
         (antipinch_action_on == ON))

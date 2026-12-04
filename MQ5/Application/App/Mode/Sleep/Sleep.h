@@ -18,6 +18,8 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
-void Sleep_Mode(void);                             
+void Sleep_Mode(void);
+void Sleep(void);
+void Sleep_Wakeup(void);
 
 #endif /* SLEEP_H */

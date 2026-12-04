@@ -13,6 +13,7 @@
 *******************************************************************************/
 #include "Fault_Check.h"
 #include "Config.h"
+#include "Mem_Service.h"
 #include "Motor_Service.h"
 #include "Re_Init.h"
 #include "Drv8889.h"
@@ -94,7 +95,7 @@ void Error_CheckShort(void)
             DTC_Status |= 0x04U;
             G_Timer1msFlag.MotorShortCheckFlag = 0U;
             Short_Detected = 0U;
-            // FDL_Write();
+            Mem_Write();
         }
     }
     else
@@ -168,7 +169,7 @@ void Error_CheckOpen(void)
             Drv8889_Sleep();
             DTC_Status |= 0x10u;
             G_Timer1msFlag.MotorOpenCheckFlag = 0U;
-            // FDL_Write();
+            Mem_Write();
         }
     }
     else

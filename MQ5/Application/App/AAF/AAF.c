@@ -19,6 +19,7 @@
 #include "Ign_Check.h"
 #include "Limp_Home.h"
 #include "Lin_Service.h"
+#include "Mem_Service.h"
 #include "Motor_Service.h"
 #include "Operating_Mode.h"
 #include "Protection_Mode.h"
@@ -93,6 +94,10 @@ static void Safety_Check(void)
 
     // 3. LIN Bus Check 
     Lin_BusCheck();
+    if (G_Timer1ms.LinBusInactive < LIN_BUS_CHK_TIME_4_SEC)
+    {
+        Sleep_Wakeup();
+    }
 
     // 4. Protection Mode
     ProtectionMode_Check();
@@ -156,7 +161,7 @@ void App_SwLogic(void)
  ***********************************************************************************************************************/
 void AAF_Init(void) 
 {
-	// FDL_Init();
+	Mem_Init();
 
 	Drv8889_Wakeup();
 

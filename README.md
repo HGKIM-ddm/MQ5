@@ -43,6 +43,7 @@ AUTOSAR 환경이 아니므로 계층 이름은 AUTOSAR 와 혼동되지 않게 
 - 위에서 아래로만 호출한다. 아래에서 위로는 콜백(알림 함수)으로만 알린다.
 - `LX61101.h` 는 **Hal 에서만** include 한다.
 - 예외 : 데이터 플래시는 Boot ROM 함수 (`DFlashErasePage / DFlashWrite / DFlashRead`, `device_LX61101.h`) 를 `Mem_Service` 에서 직접 사용한다.
+- 예외 : 슬립 진입은 `ENTER_SLEEP_MODE()` (`device_LX61101.h`) 를 `Sleep` 에서 직접 사용한다.
 
 ## 3. 폴더 구조
 
@@ -109,19 +110,19 @@ MQ5\
 | Driver | Drv8889 | `Driver\Drv8889\` | DRV8889-Q1 핀 / SPI 레지스터 제어 | 작성 |
 | Service | Lin_Service | `Service\Lin_Service\` | Lin_RxCheck / Lin_TxCheck (EV Lin_Check) | 작성 (버스 감시 / SW 버전 진단 제외) |
 | Service | Spi_Service | `Service\Spi_Service\` | Spi_Check (EV Spi_Check) | 작성 |
-| Service | Mem_Service | `Service\Mem_Service\` | 위치 / 상태 데이터 저장 관리 (Boot ROM DFlash 함수 사용) | 파일만 (LX 자료 대기) |
+| Service | Mem_Service | `Service\Mem_Service\` | 위치 / 상태 데이터 저장 관리 (Boot ROM DFlash 함수 사용) | 작성 (주소 / 단위 LX 확인 필요) |
 | Service | Volt_Service | `Service\Volt_Service\` | ADC_GetStatus, ADC_UpdateVoltStat | 작성 |
 | Service | Motor_Service | `Service\Motor_Service\` | App_MotorAction, Motor_Open / Close, 스텝 위치, Motor_On / Off / FaultClear | 작성 |
 | App | AAF | `App\AAF\` | AAF_Init, AAF_App, Mode / Communication / Safety_Check, Error_Check | 작성 |
 | App | Volt_Check | `App\Monitor\Volt_Check\` | 저전압 / 과전압 판정, 전압 보호 시작 / 해제 | 작성 |
-| App | Sleep | `App\Mode\Sleep\` | 슬립 진입 / 웨이크업 | 파일만 (LX 슬립 절차 확인 후) |
+| App | Sleep | `App\Mode\Sleep\` | 슬립 진입 / 웨이크업 | 작성 (`ENTER_SLEEP_MODE`, 실패 시 WDT 리셋) |
 | App | Operating_Mode | `App\Mode\Operating_Mode\` | 명령 동작 + 초기화 동작 (EV Operating_Mode + Init_Move) | 작성 |
-| App | Re_Init | `App\Mode\Re_Init\` | 재초기화, 부팅 시 위치 확인 | 작성 (FDL 제외) |
+| App | Re_Init | `App\Mode\Re_Init\` | 재초기화, 부팅 시 위치 확인 | 작성 |
 | App | Fault_Check | `App\Monitor\Fault_Check\` | 모터 Fault / 쇼트 / 오픈 판정 | 작성 |
 | App | Ign_Check | `App\Monitor\Ign_Check\` | LDCRdy 500ms 후 Error_Check 시작 | 작성 |
 | App | FailSafety_Mode | `App\Mode\FailSafety_Mode\` | 초기화 실패 재시도 | 작성 |
-| App | Limp_Home | `App\Mode\Limp_Home\` | Limp Home | 작성 (FDL 제외) |
-| App | Protection_Mode | `App\Mode\Protection_Mode\` | 보호 모드 | 작성 (FDL 제외) |
+| App | Limp_Home | `App\Mode\Limp_Home\` | Limp Home | 작성 |
+| App | Protection_Mode | `App\Mode\Protection_Mode\` | 보호 모드 | 작성 |
 | App | AntiPinch | `App\Mode\AntiPinch\` | 끼임 방지 | 작성 |
 | App | Stall_Check | `App\Monitor\Stall_Check\` | Stall_Check, StallCheck_ChangeStallTh | 작성 |
 

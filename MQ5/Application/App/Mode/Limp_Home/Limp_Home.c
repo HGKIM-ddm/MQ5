@@ -13,6 +13,7 @@
 *******************************************************************************/
 #include "Limp_Home.h"
 #include "Config.h"
+#include "Mem_Service.h"
 #include "Motor_Service.h"
 #include "Re_Init.h"
 
@@ -120,7 +121,7 @@ void Limp_Home(void)
 	case 2:
 		if (AAFx_Position_Status == Open_Status)
 		{
-			// FDL_Write();
+			Mem_Write();
 		}
 
 		break;

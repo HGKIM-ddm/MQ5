@@ -139,9 +139,7 @@ extern unsigned char spi_error_flag;
 extern unsigned int spi_action_step;
 extern char ret;
 extern unsigned int lin_bus_inactive_flag;
-extern unsigned int lin_sleep_step;
-extern unsigned int lin_nrst_low_flag;
-extern unsigned int lin_nrst_debounce_count;
+extern unsigned int sleep_step;
 
 /* 2.5 ADC & Power Variables */
 extern uint16_t bat_adc;
@@ -259,7 +257,6 @@ typedef struct {
     unsigned int Timer3minuteSec;
     unsigned int IgnErrorCheck;
     unsigned int HighSpeedExitCheck;
-    unsigned int NrstCheck;
     unsigned int IGNOffCheck;
     unsigned int SleepGuard;
 } Global_Timer1msType;
@@ -298,7 +295,6 @@ typedef struct {
     unsigned int Timer3minuteFlag;
     unsigned int IgnErrorCheckFlag;
     unsigned int HighSpeedExitCheckFlag;
-    unsigned int NrstCheckFlag;
     unsigned int IGNOffCheckFlag;
     unsigned int SleepGuardFlag;
 } Global_Timer1msFlagType;

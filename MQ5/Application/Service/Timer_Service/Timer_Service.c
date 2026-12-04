@@ -17,7 +17,7 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
-/* Tms 1ms 알림 (EV r_Config_TAUD0_3_interrupt) */
+/* Tms 1ms 알림 */
 void Tms_1msNotification(void)
 {
     //Nomal Timer
@@ -51,7 +51,6 @@ void Tms_1msNotification(void)
     TIMER_1MS(IgnCheck);
     TIMER_1MS(AdcRecoveryCheck);
     TIMER_1MS(HighSpeedExitCheck);
-    TIMER_1MS(NrstCheck);
     TIMER_1MS(IGNOffCheck);
     TIMER_1MS(SleepGuard);
     //Extra Timer
