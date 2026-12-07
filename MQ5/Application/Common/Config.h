@@ -319,6 +319,7 @@ extern Global_Timer1usFlagType G_Timer1usFlag;
 extern unsigned int step_check_flag;
 extern unsigned int IGN_Chk;
 extern unsigned int IGN_Chk_On;
+extern volatile unsigned int ldc_reinit_wait_flag;
 extern unsigned int SW_Chk;
 extern unsigned int Operating_flag;
 extern unsigned int LIN_Short_Ok;

@@ -126,12 +126,34 @@ void Re_Init(void)
 	Diag_Mode = 0U;
 	Diag_Mode_chk = 0U;
 	evrdy_on_flag = OFF;
+    ldc_reinit_wait_flag = OFF;
 
 	#ifdef ENABLE_TORQUE_LIN_COMMUNICATION
 	TRQ_COUNT_Index = 0U;
     TRQ_COUNT_LogEnable = 1U; 
     TRQ_COUNT_TxReady = 0U;
 	#endif
+}
+
+/***********************************************************************************************************************
+ * Function Name: Re_InitRequest
+ * Description  : 에러 / 보호 해제 후 위치 초기화 요청
+ ***********************************************************************************************************************/
+void Re_InitRequest(void)
+{
+    if (LDCRdy == 0x01U)
+    {
+        Re_Init();
+    }
+    else
+    {
+        aaf_step             = AAF_INITIALIZATION;
+        aaf_init_step        = WAIT_INITIALIZATION;
+        AAF_Tx_Position      = UNKOWN_POSITION;
+        AAFx_Position_Status = Unknown_Status;
+        AAFx_InitStatus      = DURING_INITIALIZATION;
+        ldc_reinit_wait_flag = ON;
+    }
 }
 
 /***********************************************************************************************************************
@@ -197,10 +219,19 @@ void Step_InitAndCheck(void)
         }
 	}	
 
-	if ((step_check_flag == 1U) && (AAFx_InitStatus == NORMAL_FINISHED_INITIALIZATION))
-	{
-		power_chk = Shutdown_Check;
-		Mem_Write();
-		step_check_flag = 2U;
-	}
+    if ((step_check_flag == 1U) &&
+        (AAFx_InitStatus == NORMAL_FINISHED_INITIALIZATION))
+    {
+        power_chk = Shutdown_Check;
+        Mem_Write();
+        step_check_flag = 2U;
+    }
+
+    if ((ldc_reinit_wait_flag == ON) &&
+        (LDCRdy == 0x01U) &&
+        (lin_bus_inactive_flag == OFF))
+    {
+        ldc_reinit_wait_flag = OFF;
+        Re_Init();
+    }
 }

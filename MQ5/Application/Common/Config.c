@@ -263,6 +263,7 @@ Global_Timer1msFlagType G_Timer1msFlag = {0};
 unsigned int step_check_flag = 0;
 unsigned int IGN_Chk = 0U;
 unsigned int IGN_Chk_On = 0U;
+volatile unsigned int ldc_reinit_wait_flag = 0U;
 unsigned int SW_Chk = 0U;
 unsigned int Operating_flag = 0U;
 unsigned int LIN_Short_Ok = 0U;

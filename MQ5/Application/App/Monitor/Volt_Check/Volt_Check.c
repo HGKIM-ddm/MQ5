@@ -45,7 +45,7 @@ void Error_ClearVoltageProtection(void)
     }
     else if (protection_Mode_step == 0U)
     {
-        Re_Init();
+        Re_InitRequest();
     }
     else if ((protection_Mode_step == 3U) &&
              (motor_start == OFF))

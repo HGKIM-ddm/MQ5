@@ -19,6 +19,7 @@
 **                      Function Definitions                                  **
 *******************************************************************************/
 void Re_Init(void);
+void Re_InitRequest(void);
 void Step_InitAndCheck(void);
 
 #endif /* RE_INIT_H */
