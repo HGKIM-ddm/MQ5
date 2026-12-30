@@ -18,5 +18,13 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void App_MotorAction(void);
+void Motor_Open(void);
+void Motor_Close(void);
+void Motor_UpdateStepPosition(void);
+void Motor_SetStepPosition(unsigned long long position);
+void Motor_On(void);
+void Motor_Off(void);
+void Motor_FaultClear(void);
 
 #endif /* MOTOR_SERVICE_H */
