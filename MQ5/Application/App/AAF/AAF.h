@@ -18,7 +18,13 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
-void AAF_Init(void);                                /* EnableLIN 다음 1회 */
-void AAF_App(void);                                 /* main 루프 */
+void AAF_SetType(void);
+void App_HwCheck(void);
+void Hw_Reset(void);
+void AAF_Init(void);
+void AAF_App(void);
+void App_SwLogic(void);
+void Error_Check(void);
+void Error_UnknownStatus(void);
 
 #endif /* AAF_H */
