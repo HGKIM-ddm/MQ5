@@ -18,5 +18,8 @@
 /*******************************************************************************
 **                      Function Definitions                                  **
 *******************************************************************************/
+void Operating_Mode(void);
+void Torque_TestMode(void);
+void Init_move(void);
 
 #endif /* OPERATING_MODE_H */
