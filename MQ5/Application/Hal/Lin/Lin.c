@@ -22,6 +22,11 @@
 #define LIN_IFCR(ID, Ccs, Dir, Byte) \
     ((uint32)(ID) | ((uint32)(Ccs) << 8) | ((uint32)(Dir) << 9) | (((uint32)(Byte) - 1U) << 10))
 
+/* 통신 에러 : 프레이밍 / ID 패리티 / Sync / 체크섬 / 비트 */
+#define LIN_ERROR_MASK \
+    (LIN_LINESR_FEF_Msk  | LIN_LINESR_IDPEF_Msk | LIN_LINESR_SDEF_Msk | \
+     LIN_LINESR_SFEF_Msk | LIN_LINESR_CEF_Msk   | LIN_LINESR_BEF_Msk)
+
 static uint8            Lin_RxCtrl[LIN_DATA_MAX_BYTE];      /* LIN_CTRL 수신 데이터       */
 static uint8            Lin_RxMasterReq[LIN_DATA_MAX_BYTE]; /* LIN_MASTER_REQ 수신 데이터 */
 static uint8            Lin_TxResp[LIN_DATA_MAX_BYTE];      /* LIN_RESP 응답 데이터       */
@@ -32,6 +37,7 @@ static volatile boolean Lin_RxMasterReqNew  = FALSE;
 static volatile boolean Lin_TxRespOn        = FALSE;        /* 응답 허용 여부 */
 static volatile boolean Lin_TxSlaveRespOn   = FALSE;
 static volatile uint32  Lin_LastRxMs        = 0U;
+static volatile uint8   Lin_ErrorCnt        = 0U;           /* 통신 에러 횟수 */
 
 /* 4바이트 레지스터 값 <-> 바이트 배열 (DATA0 = [7:0] ~ DATA3 = [31:24]) */
 static void Lin_WordToByte(uint32 Word, uint8 *Data)
@@ -135,6 +141,22 @@ uint32 Lin_GetLastRxMs(void)
     return Lin_LastRxMs;
 }
 
+/* 통신 에러 횟수 반환 후 0 으로 초기화 */
+uint8 Lin_GetErrorCount(void)
+{
+    uint32 Primask = __get_PRIMASK();
+    uint8  Count;
+
+    __disable_irq();
+
+    Count        = Lin_ErrorCnt;
+    Lin_ErrorCnt = 0U;
+
+    __set_PRIMASK(Primask);
+
+    return Count;
+}
+
 /* 수신 완료 인터럽트 콜백 (dataL = Byte0~3, dataM = Byte4~7) */
 void USER_LIN0RX_Function(uint8_t id, uint32_t dataL, uint32_t dataM)
 {
@@ -193,4 +215,13 @@ int USER_LIN0TX_Function(uint8_t id, volatile uint32_t *dataL, volatile uint32_t
     Lin_LastRxMs = Tms_GetTickMs();
 
     return Result;
+}
+
+/* 에러 인터럽트 콜백 (LINESR 클리어는 LIN0ERR_Handler 에서) */
+void USER_LIN0ERR_Handler(void)
+{
+    if (((LIN->LINESR & LIN_ERROR_MASK) != 0U) && (Lin_ErrorCnt < 0xFFU))
+    {
+        Lin_ErrorCnt++;
+    }
 }

@@ -42,7 +42,7 @@
 #define DRV8889_WAKEUP_US           (1000U)                 /* t(READY) 1ms                    */
 
 static uint16 Drv8889_Status = 0U;                          /* 마지막 SDO 응답 */
-static volatile Drv8889_DirType Drv8889_Dir = DRV8889_DIR_CCW; /* 현재 DIR 핀 상태 */
+static volatile Drv8889_DirType Drv8889_Dir = DRV8889_DIR_CCW; /* 구동 방향 (스텝 카운트 부호) */
 static volatile sint32 Drv8889_StepPos = 0;                 /* 스텝 위치 (CW +1, CCW -1) */
 
 /* us 대기 (인터럽트 차단 없음) */
@@ -88,13 +88,12 @@ void Drv8889_Wakeup(void)
     Dio_WriteChannel(DIO_CH_DRV_SLEEP, STD_HIGH);
 }
 
+/* STEP 시작 / 정지는 Motor_Service 에서만 제어 */
 void Drv8889_Sleep(void)
 {
     Dio_WriteChannel(DIO_CH_DRVOFF,    STD_HIGH);
-    Pwm_StopStep();
     Dio_WriteChannel(DIO_CH_DRV_SLEEP, STD_LOW);
     Dio_WriteChannel(DIO_CH_DIR,       STD_LOW);
-    Drv8889_Dir = DRV8889_DIR_CCW;
 }
 
 void Drv8889_Enable(void)

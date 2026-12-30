@@ -27,8 +27,15 @@ void Pwm_StartStep(void)
     }
 }
 
-/* 핀은 MFTR1AO 유지 → 정지 레벨(Low) 출력 */
+/* 핀은 MFTR1AO 유지 → 정지 레벨(Low) 출력
+ * 카운터를 먼저 멈추고, 이미 나간 펄스의 인터럽트까지 처리한 뒤 인터럽트 차단 */
 void Pwm_StopStep(void)
 {
-    StopMFTR1();
+    if ((MFTRC->SCR & MFTRC_SCR_CST1_Msk) != 0U)
+    {
+        MFTRC->SCR &= ~MFTRC_SCR_CST1_Msk;
+        __DSB();
+        __ISB();
+        StopMFTR1();
+    }
 }

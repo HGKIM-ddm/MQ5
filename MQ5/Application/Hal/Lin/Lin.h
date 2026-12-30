@@ -26,5 +26,6 @@ boolean Lin_GetRxData(Lin_IdType ID, uint8 *Data);          /* 새 수신 데이
 void    Lin_SetTxData(Lin_IdType ID, const uint8 *Data);    /* 응답 데이터 설정 + 응답 허용 */
 void    Lin_SetNoResponse(Lin_IdType ID);                   /* 응답 안 함 */
 uint32  Lin_GetLastRxMs(void);                              /* 마지막 헤더/데이터 수신 시각 (ms) */
+uint8   Lin_GetErrorCount(void);                            /* 통신 에러 횟수 (읽으면 0) */
 
 #endif /* LIN_H */
