@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_DEPRECATED_DEFINITION</Define>
               <Undefine></Undefine>
-              <IncludePath>.\CMSIS;.\Application;.\Application\Common;.\Application\Hal\Dio;.\Application\Hal\Tms;.\Application\Hal\Spi;.\Application\Hal\Adc;.\Application\Hal\Lin;.\Application\Hal\Wdg;.\Application\Hal\Pwm;.\Application\Driver\Drv8889;.\Application\Service\Volt_Service;.\Application\Service\Motor_Service;.\Application\App\AAF;.\Application\App\Monitor\Volt_Check;.\Application\Service\Lin_Service;.\Application\Service\Spi_Service;.\Application\Service\Mem_Service;.\Application\App\Mode\Sleep;.\Application\App\Mode\Operating_Mode;.\Application\App\Mode\Re_Init;.\Application\App\Monitor\Fault_Check;.\Application\App\Monitor\Ign_Check;.\Application\App\Mode\FailSafety_Mode;.\Application\App\Mode\Limp_Home;.\Application\App\Mode\Protection_Mode;.\Application\App\Mode\AntiPinch;.\Application\App\Monitor\Stall_Check</IncludePath>
+              <IncludePath>.\CMSIS;.\Application;.\Application\Common;.\Application\Hal\Dio;.\Application\Hal\Tms;.\Application\Hal\Spi;.\Application\Hal\Adc;.\Application\Hal\Lin;.\Application\Hal\Wdg;.\Application\Hal\Pwm;.\Application\Driver\Drv8889;.\Application\Service\Volt_Service;.\Application\Service\Motor_Service;.\Application\App\AAF;.\Application\App\Monitor\Volt_Check;.\Application\Service\Lin_Service;.\Application\Service\Spi_Service;.\Application\Service\Mem_Service;.\Application\App\Mode\Sleep;.\Application\App\Mode\Operating_Mode;.\Application\App\Mode\Re_Init;.\Application\App\Monitor\Fault_Check;.\Application\App\Monitor\Ign_Check;.\Application\App\Mode\FailSafety_Mode;.\Application\App\Mode\Limp_Home;.\Application\App\Mode\Protection_Mode;.\Application\App\Mode\AntiPinch;.\Application\App\Monitor\Stall_Check;.\Application\App\Monitor\Freeze_Check</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -603,6 +603,16 @@
               <FileName>Ign_Check.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Application\App\Monitor\Ign_Check\Ign_Check.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App/Monitor/Freeze_Check</GroupName>
+          <Files>
+            <File>
+              <FileName>Freeze_Check.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\App\Monitor\Freeze_Check\Freeze_Check.c</FilePath>
             </File>
           </Files>
         </Group>
